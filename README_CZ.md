@@ -4,7 +4,7 @@
 Hledáš desku, která je kompatibilní s projektem WLED, který přináší naprosto jednoduché ovládání nejrůznějších LED pásků bez nutnosti programování? Pak už dál hledat nemusíš.
 Program WLED do Laskakit ESPwled nahraješ jednoduše z [webového prohlížeče projektu](https://kno.wled.ge/).
 
-Nejprve připojíš desku skrze USB-C kabel a pak ESP32-C3, na kterém je deska založena, do nahrávacího režimu. To provedeš tak, že zmáčkneš a držíš tlačítko FLASH, zmáčkneš a uvolníš tlačítko RESET a poté uvolníš i tlačítko FLASH. 
+Nejprve odpojíš napájení LED pásku a připojíš desku skrze USB-C kabel a pak ESP32-C3, na kterém je deska založena, do nahrávacího režimu. To provedeš tak, že zmáčkneš a držíš tlačítko FLASH, zmáčkneš a uvolníš tlačítko RESET a poté uvolníš i tlačítko FLASH. 
 Poté v prohlížeči vybereš připojenou Laskakit ESPwled desku a nahraješ program. Připojíš se na AP (Wi-Fi access point), kterou ESPwled vytvořil, přes třeba tvůj telefon a vyplníš jméno a heslo tvé Wi-Fi. Poté se ESPwled už připojí do tvé wifi a přes tvůj prohlížeč v telefonu, počítači nebo tabletu ovládáš připojené LED pásky.
 
 DAtový GPIO pin, který se používá na ovládání LED pásků je 5, ne pin 2 jak je ve výchozím nastavení WLED -> je tedy v nastavení WLED tento pin změnit skrze webový prohlížeč. 
@@ -27,6 +27,14 @@ Výchozí WLED firmware nepodporuje vstup z mikrofonu pro ESP32-C3 (ESPwled), po
 Zapojení LED pásku vidíš na obrázku níže
 ![ESPwled zapojení LED pásku](https://github.com/LaskaKit/ESPwled/blob/main/img/espwled_zapojeni.JPG)
 
-5V LED pásek tak může být napájen z USB-C, který je na desce. Pásky 5V, 12 a až 24V pak potřebují externí zdroj ze kterého se také může ESPwled napájet. 
+5V LED pásek tak může být napájen z USB-C, který je na desce. Pásky 5V a 12V mohou mít i externí zdroj, ze kterého se pak napájí i ESPwled (max. 12 V, viz upozornění k napájení níže).
+
+## Upozornění k napájení (verze v1.0–v1.1)
+
+- **5 V:** desku můžeš napájet z USB-C, ze zdroje LED pásku nebo z obou najednou, bez omezení.
+- **Do 12 V (zdroj LED pásku):** deska funguje, ale nepřipojuj ji současně přes USB-C k počítači. Před nahráváním firmwaru napájení pásku odpoj. Zdroj musí dávat nejvýš 12 V – problém začíná kolem 13 V a zdroje pro LED pásky bývají často nastavené výš.
+- **Nad 12 V (např. 24V LED pásky):** nepoužívej. Hrozí zničení desky a průnik napětí do USB-C i do připojeného počítače.
+- **Deska už napájená 24 V:** nepřipojuj ji k počítači přes USB-C. Poškození nemusí být vidět a do USB pak může jít napětí z LED pásku.
+ 
 
 ## ESPwled je k dostání na https://www.laskakit.cz/laskakit-espwled/?variantId=16928
